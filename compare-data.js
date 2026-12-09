@@ -80,6 +80,13 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       terms: 'https://www.cmhc-schl.gc.ca/about-us/terms-conditions',
       note: 'CMA-level average rents, purpose-built rental apartment structures 3+ units, October 2025.',
       BLOCKED: 'General CMHC site terms (verified 2026-11-11) restrict reproduction to personal use without prior written consent; a dataset-specific licence may exist but was not found. Blocked pending resolution, no outreach authorized.'
+    },
+    lugano: {
+      name: 'City of Lugano, Lugano Statistica - residential market, supply and moderate-rent housing study 2025',
+      url: 'https://www.lugano.ch/dam/jcr:b5dac5b0-ac51-4ebc-a569-1cddf3fce191/20261008-mercato-immobiliare-offerta-fabbisogno-abitazioni-pigione-moderata-lugano-2025.2026-10-08-12-47-32.pdf',
+      attribution: 'Source: Città di Lugano, Lugano Statistica',
+      note: 'Median of online listing offers, city-wide, 2025 (2019-2025 series). Asking figures, not transactions; sale offers and rent offers cover different homes.',
+      period: '2025'
     }
   };
 
@@ -223,6 +230,18 @@ window.REAGENT_COMPARE_EXTRA = (function () {
     );
   }
 
+  function luganoRow() {
+    return row(
+      '<td><b>Lugano</b></td>' +
+      '<td>' + PROVENANCE.lugano.period + '</td>' +
+      '<td><span class="missing">listing offers</span></td>' +
+      '<td><span class="num">CHF 8,266</span><span class="asm">/m&sup2;</span><br><span class="asm">median asking, all offered homes</span></td>' +
+      '<td><span class="num">CHF 21.30</span><span class="asm">/m&sup2;/mo</span><br><span class="asm">median asking, net, all offered rentals</span></td>' +
+      '<td>' + noYield('side by side - sale and rent offers cover different homes') + '</td>' +
+      srcd(PROVENANCE.lugano.attribution + ', market study ' + PROVENANCE.lugano.period + ' (published Oct 2026)')
+    );
+  }
+
   // Live London price from UK HPI (CORS-open, anonymous). Tries the rent
   // snapshot's month first, then steps back. A fetched price is applied ONLY
   // when its period matches the bundled rent period, so price and rent never
@@ -276,6 +295,7 @@ window.REAGENT_COMPARE_EXTRA = (function () {
     tbody.appendChild(lr);
     markLondon(lr, 'snapshot');
     SG.forEach(function (s) { tbody.appendChild(sgRow(s)); });
+    tbody.appendChild(luganoRow());
     if (HK.enabled) HK.rows.forEach(function (h) { tbody.appendChild(hkRow(h)); });
     if (CANADA.enabled) CANADA.rows.forEach(function (c) { tbody.appendChild(canadaRow(c)); });
     // London live refresh (bounded, cached).
