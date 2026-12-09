@@ -87,6 +87,27 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       attribution: 'Source: Città di Lugano, Lugano Statistica',
       note: 'Median of online listing offers, city-wide, 2025 (2019-2025 series). Asking figures, not transactions; sale offers and rent offers cover different homes.',
       period: '2025'
+    },
+    zurich: {
+      name: 'Statistik Stadt Zürich - median prices of condominium sales (dataset OD5157)',
+      url: 'https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157',
+      attribution: 'Source: Statistik Stadt Zürich (CC0)',
+      note: 'Median price per m² of condominium sales, city-wide, 2025 (720 sales). Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
+      period: '2025 / rent 2024'
+    },
+    geneva: {
+      name: 'OCSTAT - annual property transaction statistics 2025, Canton of Geneva',
+      url: 'https://statistique.ge.ch/tel/publications/2026/informations_statistiques/services_immo/is_ti_11_2026.pdf',
+      attribution: 'Source: OCSTAT, Canton of Geneva',
+      note: 'Median price per m² of free-market condominium apartments sold in the city of Geneva, 2025 (published Nov 2026). Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
+      period: '2025 / rent 2024'
+    },
+    bfsRent: {
+      name: 'Federal Statistical Office - average monthly net rent, tenant dwellings, 2024',
+      url: 'https://www.bfs.admin.ch/asset/en/36398570',
+      attribution: 'Source: Swiss Federal Statistical Office',
+      note: 'Average monthly net rent of tenant-occupied flats, whole flat, 2024.',
+      period: '2024'
     }
   };
 
@@ -230,6 +251,29 @@ window.REAGENT_COMPARE_EXTRA = (function () {
     );
   }
 
+  function zurichRow() {
+    return row(
+      '<td><b>Zurich</b></td>' +
+      '<td>' + PROVENANCE.zurich.period + '</td>' +
+      '<td>720 transactions</td>' +
+      '<td><span class="num">CHF 17,646</span><span class="asm">/m&sup2;</span><br><span class="asm">median condominium sale</span></td>' +
+      '<td><span class="num">CHF 1,882</span><span class="asm">/mo</span><br><span class="asm">avg net rent, whole flat</span></td>' +
+      '<td>' + noYield('side by side - transactions vs whole-flat rent average') + '</td>' +
+      srcd(PROVENANCE.zurich.attribution + ', condominium sales ' + '2025<br>' + PROVENANCE.bfsRent.attribution + ', net rent 2024')
+    );
+  }
+  function genevaRow() {
+    return row(
+      '<td><b>Geneva</b></td>' +
+      '<td>' + PROVENANCE.geneva.period + '</td>' +
+      '<td><span class="missing">transactions, city</span></td>' +
+      '<td><span class="num">CHF 13,446</span><span class="asm">/m&sup2;</span><br><span class="asm">median apartment sale</span></td>' +
+      '<td><span class="num">CHF 1,571</span><span class="asm">/mo</span><br><span class="asm">avg net rent, whole flat</span></td>' +
+      '<td>' + noYield('side by side - transactions vs whole-flat rent average') + '</td>' +
+      srcd(PROVENANCE.geneva.attribution + ', transaction statistics 2025<br>' + PROVENANCE.bfsRent.attribution + ', net rent 2024')
+    );
+  }
+
   function luganoRow() {
     return row(
       '<td><b>Lugano</b></td>' +
@@ -296,6 +340,8 @@ window.REAGENT_COMPARE_EXTRA = (function () {
     markLondon(lr, 'snapshot');
     SG.forEach(function (s) { tbody.appendChild(sgRow(s)); });
     tbody.appendChild(luganoRow());
+    tbody.appendChild(zurichRow());
+    tbody.appendChild(genevaRow());
     if (HK.enabled) HK.rows.forEach(function (h) { tbody.appendChild(hkRow(h)); });
     if (CANADA.enabled) CANADA.rows.forEach(function (c) { tbody.appendChild(canadaRow(c)); });
     // London live refresh (bounded, cached).
