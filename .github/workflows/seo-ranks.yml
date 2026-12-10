@@ -1,0 +1,28 @@
+# Weekly SERP rank check for sauletrust.com property searches.
+# Free only: Serper free credits (2,500 one-time, no card). The check script
+# hard-stops at the free budget and pauses instead of spending.
+#
+# Setup (one-time, ~2 min): add repo secret SERPER_API_KEY from serper.dev
+# (free tier, Google sign-in, no card). CLOUDFLARE_API_TOKEN is already set.
+name: seo-ranks
+on:
+  schedule:
+    - cron: "0 18 * * 1"   # Mondays 18:00 UTC = Tuesdays 02:00 HKT
+  workflow_dispatch: {}    # manual run button in the Actions tab
+
+permissions:
+  contents: read           # the job never writes to the repo
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Check ranks and write snapshot to KV
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node seo/check-ranks.mjs
