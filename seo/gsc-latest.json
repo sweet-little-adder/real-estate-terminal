@@ -1,0 +1,73 @@
+{
+ "source": "Google Search Console (sc-domain:sauletrust.com)",
+ "window": "2026-11-25 to 2026-12-07",
+ "pulled_at": "2026-12-10T07:32:30Z",
+ "totals": {
+  "clicks": 1,
+  "impressions": 150,
+  "ctr": 0.007,
+  "avg_position": 21.7
+ },
+ "queries": [
+  {
+   "q": "ai supply chain companies",
+   "clicks": 0,
+   "impressions": 11
+  },
+  {
+   "q": "sauletrust.com",
+   "clicks": 0,
+   "impressions": 8
+  },
+  {
+   "q": "ai supply chain mapping",
+   "clicks": 0,
+   "impressions": 7
+  },
+  {
+   "q": "pippingford case rent negotiation insights",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "slotion.estate -222jt",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "מזרקת מי פאולוס",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "torre della moletta",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "agi testing",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "ai in supply chain market map",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "ai suppliers",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "ai data suppliers",
+   "clicks": 0,
+   "impressions": 1
+  },
+  {
+   "q": "semiconductor supply chain data set with api",
+   "clicks": 0,
+   "impressions": 1
+  }
+ ]
+}

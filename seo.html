@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RE-agent · search ranks (beta)</title>
+<style>:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#57443e;color:#f6ead6}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#57443e}main{max-width:1020px;margin:0 auto;padding:40px 22px 80px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #6b5546;padding-bottom:18px}.mark{font-size:15px;letter-spacing:.2em;color:#f1e3c6}.tag{font-size:11px;letter-spacing:.08em;color:#bda990}.tag a{color:#dcc9ad;text-decoration:none;border-bottom:1px solid #7c6650;padding-bottom:1px}.tag a:hover{color:#fdf6e9;border-bottom-color:#f1e3c6}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin:48px 0 10px}.lead{font-size:14px;line-height:1.7;color:#d9c5a8;max-width:760px}h2{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:400;margin:42px 0 8px;color:#f1e3c6}.note{background:#4a3629;border:1px solid #6e5847;color:#e8d9b8;padding:12px 16px;font-size:12.5px;line-height:1.65;margin:18px 0 6px;max-width:760px}.note b{color:#f8efdc}.cards{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 4px}.card{border:1px solid #6e5847;background:#4a3629;padding:14px 18px;min-width:150px}.card .v{font-family:Georgia,serif;font-size:26px;color:#f8efdc}.card .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#bda990;margin-top:4px}table{border-collapse:collapse;width:100%;margin-top:22px;font-size:13.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #6e5847;vertical-align:top}th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#bda990;font-weight:400}td{color:#e3d2b6}td b{color:#f8efdc;font-weight:600}.pos{font-family:Georgia,serif;font-size:16px;color:#f8efdc}.open{color:#9fd6a4;font-weight:600}.ours{color:#9fc8d6;font-weight:600}.src{font-size:11.5px;color:#bda990;line-height:1.5}.missing{color:#8f7c64;font-style:italic}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.tw table{min-width:780px}body{overflow-x:hidden}.back{display:inline-block;margin-top:34px;font-size:12.5px;color:#dcc9ad;text-decoration:none;border-bottom:1px solid #7c6650;padding-bottom:1px}.back:hover{color:#fdf6e9;border-bottom-color:#f1e3c6}details.meth{margin:26px 0 10px}details summary{cursor:pointer;font-family:Georgia,serif;font-size:20px}details.meth[open] summary{margin-bottom:12px}ul{margin:10px 0;padding-left:18px;max-width:760px}li{margin:7px 0;color:#d3bfa2;font-size:12.5px;line-height:1.6}li b{color:#f1e3c6}</style></head><body><main>
+<header><div class="mark">RE-AGENT</div><div class="tag"><a href="index.html">&larr; TERMINAL</a></div></header>
+<h1>Search ranks</h1>
+<p class="lead">Where sauletrust.com stands in Google for property searches in its covered cities, checked weekly, and which searches are open for a city page to win.</p>
+<p class="note"><b>FREE TIER ONLY</b> &middot; checks run on Serper's free credits with a hard stop at the budget &middot; nothing is ever bought, no card on file &middot; results are Google top-10 for each search, not traffic estimates.</p>
+
+<div class="cards" id="cards"></div>
+
+<section id="pending" hidden>
+<h2>Coverage</h2>
+<p class="lead" id="covline"></p>
+<div class="tw"><table id="cov"><thead><tr><th>Search</th><th>City</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="results" hidden>
+<h2>Open keywords</h2>
+<p class="lead">Searches where the Google top 10 is weak (forums, Reddit, Wikipedia) and no specialist site owns the answer. These are the city pages worth building next.</p>
+<div class="tw"><table id="open"><thead><tr><th>Search</th><th>City</th><th>Weak of top 10</th><th>Current #1</th></tr></thead><tbody></tbody></table></div>
+
+<h2>All tracked searches</h2>
+<div class="tw"><table id="all"><thead><tr><th>Search</th><th>City</th><th>sauletrust.com</th><th>Current #1</th><th>Weak</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="gsc" hidden>
+<h2>Search Console</h2>
+<p class="lead" id="gscline"></p>
+<div class="tw"><table id="gsct"><thead><tr><th>Query</th><th>Clicks</th><th>Impressions</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<details class="meth"><summary>Method and sources</summary>
+<ul>
+  <li>Rankings: live Google top-10 per search via <span class="src">Serper (google.serper.dev), free tier, 2,500 one-time credits, no card</span>. One credit per search; about 125 searches are checked weekly, so the free budget covers roughly five months. The script pauses itself before the budget runs out and never buys more.</li>
+  <li>"Open" means no sauletrust.com page in the top 10 and at least two weak results (Reddit, Quora, Wikipedia, forums, social) in the top 10: nobody specialist owns the answer.</li>
+  <li>Local results: each search runs with the city country's Google (gl) and interface language (hl): Zurich in German, Geneva in French, Lugano in Italian, Hong Kong and London in English.</li>
+  <li>A ranking is a position in a list, not traffic. Search Console shows the actual impressions and clicks once imported.</li>
+</ul>
+</details>
+<a class="back" href="index.html">&larr; Back to the terminal</a>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function cards(items){$('#cards').innerHTML=items.map(i=>'<div class="card"><div class="v">'+esc(i.v)+'</div><div class="k">'+esc(i.k)+'</div></div>').join('')}
+function row(tds){return '<tr>'+tds.map(t=>'<td>'+t+'</td>').join('')+'</tr>'}
+async function boot(){
+  let kw=null,snap=null;
+  try{kw=await (await fetch('seo/keywords.json')).json()}catch(e){}
+  try{const r=await fetch('seo/ranks-latest.json');if(r.ok)snap=await r.json()}catch(e){}
+  try{
+    const g=await (await fetch('seo/gsc-latest.json')).json();
+    if(g&&g.queries){
+      $('#gsc').hidden=false;
+      $('#gscline').textContent='Real Google data for sauletrust.com, '+g.window+': '+g.totals.clicks+' click, '+g.totals.impressions+' impressions, average position '+g.totals.avg_position+'. Almost all impressions are for Atlas/AI-supply-chain searches; property searches are not surfacing yet, which is exactly what the rank tracker and city pages are for.';
+      $('#gsct tbody').innerHTML=g.queries.map(x=>row(['<b>'+esc(x.q)+'</b>',String(x.clicks),String(x.impressions)])).join('');
+    }
+  }catch(e){}
+  if(snap&&snap.status==='ok'){
+    const c=snap.credits||{};
+    cards([
+      {v:snap.keywords_checked,k:'searches checked'},
+      {v:snap.sauletrust_top10,k:'sauletrust in top 10'},
+      {v:snap.open_keywords,k:'open keywords'},
+      {v:c.remaining,k:'free credits left'},
+    ]);
+    const ok=(snap.results||[]).filter(r=>!r.error);
+    const open=ok.filter(r=>r.open);
+    $('#open tbody').innerHTML=open.length?open.map(r=>row([
+      '<b>'+esc(r.q)+'</b>',esc(r.city),String(r.weak_results),
+      '<span class="src">'+esc(r.top10&&r.top10[0]?r.top10[0].domain:'')+'</span>'
+    ])).join(''):row(['<span class="missing">None this week</span>','','','']);
+    ok.sort((a,b)=>(b.open-a.open)||String(a.city).localeCompare(b.city));
+    $('#all tbody').innerHTML=ok.map(r=>row([
+      '<b>'+esc(r.q)+'</b>',esc(r.city),
+      r.sauletrust_pos?'<span class="ours pos">#'+r.sauletrust_pos+'</span>':'<span class="missing">not in top 10</span>',
+      '<span class="src">'+esc(r.top10&&r.top10[0]?r.top10[0].domain:'')+'</span>',
+      r.open?'<span class="open">open</span>':String(r.weak_results)
+    ])).join('');
+    $('#results').hidden=false;
+  } else if(snap&&snap.status==='paused-out-of-free-credits'){
+    cards([{v:'paused',k:'rank checks'},{v:'0',k:'free credits left'}]);
+    $('#gscline').insertAdjacentHTML('beforebegin','');
+  } else {
+    const n=kw?kw.length:'?';
+    const cities=kw?[...new Set(kw.map(k=>k.city))].join(', '):'';
+    cards([{v:n,k:'searches ready'},{v:'weekly',k:'check cadence'},{v:'2,500',k:'free credits'}]);
+    $('#pending').hidden=false;
+    $('#covline').textContent='Keyword list is ready. The first weekly check runs as soon as the free Serper key is connected; nothing is tracked yet, so there are no rankings to show.';
+    if(kw)$('#cov tbody').innerHTML=kw.map(k=>row(['<b>'+esc(k.q)+'</b>',esc(k.city)])).join('');
+  }
+}
+boot();
+</script>
+</body></html>
