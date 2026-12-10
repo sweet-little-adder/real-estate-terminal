@@ -85,21 +85,21 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       name: 'City of Lugano, Lugano Statistica - residential market, supply and moderate-rent housing study 2025',
       url: 'https://www.lugano.ch/dam/jcr:b5dac5b0-ac51-4ebc-a569-1cddf3fce191/20261008-mercato-immobiliare-offerta-fabbisogno-abitazioni-pigione-moderata-lugano-2025.2026-10-08-12-47-32.pdf',
       attribution: 'Source: Città di Lugano, Lugano Statistica',
-      note: 'Median of online listing offers, city-wide, 2025 (2019-2025 series). Asking figures, not transactions; sale offers and rent offers cover different homes.',
+      note: 'Median of online listing offers, city-wide, 2025 (2019-2025 series). Total-price medians by home size are quartiles of the asking-price distribution from the study\'s financing analysis (minimum own capital = 20% of price): 1-2 rooms CHF 540,000, 3 rooms CHF 790,000, 4+ rooms CHF 1,640,000. Asking figures, not transactions; sale offers and rent offers cover different homes.',
       period: '2025'
     },
     zurich: {
       name: 'Statistik Stadt Zürich - median prices of condominium sales (dataset OD5157)',
       url: 'https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_stadtquartier_od5157',
       attribution: 'Source: Statistik Stadt Zürich (CC0)',
-      note: 'Median price per m² of condominium sales, city-wide, 2025 (720 sales). Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
+      note: 'Median total price of condominium sales, city-wide, 2025: CHF 1,681,598 (720 sales); the same dataset gives CHF 17,646 per m². Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
       period: '2025 / rent 2024'
     },
     geneva: {
       name: 'OCSTAT - annual property transaction statistics 2025, Canton of Geneva',
       url: 'https://statistique.ge.ch/tel/publications/2026/informations_statistiques/services_immo/is_ti_11_2026.pdf',
       attribution: 'Source: OCSTAT, Canton of Geneva',
-      note: 'Median price per m² of free-market condominium apartments sold in the city of Geneva, 2025 (published Nov 2026). Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
+      note: 'Median total prices of free-market condominium apartments sold in the canton, 2025 (published Nov 2026): all sizes CHF 1,370,000; studio 560k, 2-room 630k, 3-room 879k, 4-room 1,250k, 5-room 1,499k, 6-room 1,941k, 7+ 3,125k. City of Geneva median CHF 13,446/m². Completed transactions, not listings. Rent: BFS average monthly net rent of tenant-occupied flats, whole flat, 2024.',
       period: '2025 / rent 2024'
     },
     bfsRent: {
@@ -256,7 +256,7 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       '<td><b>Zurich</b></td>' +
       '<td>' + PROVENANCE.zurich.period + '</td>' +
       '<td>720 transactions</td>' +
-      '<td><span class="num">CHF 17,646</span><span class="asm">/m&sup2;</span><br><span class="asm">median condominium sale</span></td>' +
+      '<td><span class="num">CHF 1,681,598</span><br><span class="asm">median condominium sale, total</span><br><span class="asm">= CHF 17,646/m&sup2;</span></td>' +
       '<td><span class="num">CHF 1,882</span><span class="asm">/mo</span><br><span class="asm">avg net rent, whole flat</span></td>' +
       '<td>' + noYield('side by side - transactions vs whole-flat rent average') + '</td>' +
       srcd(PROVENANCE.zurich.attribution + ', condominium sales ' + '2025<br>' + PROVENANCE.bfsRent.attribution + ', net rent 2024')
@@ -267,7 +267,7 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       '<td><b>Geneva</b></td>' +
       '<td>' + PROVENANCE.geneva.period + '</td>' +
       '<td><span class="missing">transactions, city</span></td>' +
-      '<td><span class="num">CHF 13,446</span><span class="asm">/m&sup2;</span><br><span class="asm">median apartment sale</span></td>' +
+      '<td><span class="num">CHF 1,370,000</span><br><span class="asm">median apartment total, canton, free market</span><br><span class="asm">studio 560k &middot; 3-room 879k &middot; 5-room 1,499k</span></td>' +
       '<td><span class="num">CHF 1,571</span><span class="asm">/mo</span><br><span class="asm">avg net rent, whole flat</span></td>' +
       '<td>' + noYield('side by side - transactions vs whole-flat rent average') + '</td>' +
       srcd(PROVENANCE.geneva.attribution + ', transaction statistics 2025<br>' + PROVENANCE.bfsRent.attribution + ', net rent 2024')
@@ -279,7 +279,7 @@ window.REAGENT_COMPARE_EXTRA = (function () {
       '<td><b>Lugano</b></td>' +
       '<td>' + PROVENANCE.lugano.period + '</td>' +
       '<td><span class="missing">listing offers</span></td>' +
-      '<td><span class="num">CHF 8,266</span><span class="asm">/m&sup2;</span><br><span class="asm">median asking, all offered homes</span></td>' +
+      '<td><span class="num">CHF 540,000</span><br><span class="asm">median asking total, 1-2 rooms</span><br><span class="asm">3-room 790k &middot; 4+ 1,640k</span><br><span class="asm">= CHF 8,266/m&sup2;, all offered homes</span></td>' +
       '<td><span class="num">CHF 21.30</span><span class="asm">/m&sup2;/mo</span><br><span class="asm">median asking, net, all offered rentals</span></td>' +
       '<td>' + noYield('side by side - sale and rent offers cover different homes') + '</td>' +
       srcd(PROVENANCE.lugano.attribution + ', market study ' + PROVENANCE.lugano.period + ' (published Oct 2026)')
